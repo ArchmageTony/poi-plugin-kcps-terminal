@@ -17,6 +17,7 @@ export const versionHandler = (
   sendJson(res, {
     name: EXTENSION_KEY,
     version,
+    variant: 'at',
     protocols: ['http'],
   })
 }

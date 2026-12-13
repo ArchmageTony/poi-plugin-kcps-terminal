@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "build": "tsdown",
+    "test": "tsdown test/response.test.mjs --no-config --out-dir node_modules/.cache/kcps-tests --format esm && node node_modules/.cache/kcps-tests/response.test.mjs",
     "dev": "tsdown --watch",
     "typecheck": "tsc --noEmit",
     "prepack": "tsdown"

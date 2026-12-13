@@ -1,5 +1,14 @@
 # poi-plugin-kcps-terminal
 
+## AT Fork
+
+保留原包名与配置. 仅在 HTTP `/response` 返回任务列表时映射类别 (8/9/10 -> 2, 11 -> 6), 原始事件与存储不变. 单查和全量查询均生效.
+
+1. 在此目录使用 Node.js 24, 运行 `npm ci`, `npm run typecheck`, `npm test` 和 `npm run build`. 不提交生成的 `index.es`.
+2. 暂停 KCPS 自动流程, 退出 poi, 在 PowerShell 运行 `.\link_poi.ps1`. 仅在 `%APPDATA%\poi\plugins-extra\node_modules` 建立同名 Junction, 普通安装保留.
+3. 打开 poi, 确认终端运行且 `GET /version` 返回 `variant: "at"`. 刷新游戏并打开任务列表后核实映射. 修改源码后重新构建并重载.
+4. 回退时退出 poi, 运行 `.\link_poi.ps1 -Unlink`, 只移除此 Fork 的 Junction. 重开 poi 后核实普通安装. KCPS 归档不随链接切换.
+
 [主页](http://kcps.info)
 
 ## 介绍
